@@ -1,0 +1,77 @@
+/* Page fade-in */
+.fade-in-page {
+    animation: fadeInBody 0.65s ease-out both;
+}
+
+@keyframes fadeInBody {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* View transitions */
+.page-transition {
+    animation: viewEnter 0.4s ease-out;
+}
+
+@keyframes viewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card hover effects */
+.card-fade-in {
+    animation: cardFadeIn 0.45s ease-out;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Button click ripple-ish scale */
+.btn,
+.favorite-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active,
+.favorite-btn:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+}
+
+/* Subtle glow on focus */
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    animation: fieldGlow 0.14s ease-out;
+}
+
+@keyframes fieldGlow {
+    from {
+        box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+    }
+    to {
+        box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.4);
+    }
+}
+

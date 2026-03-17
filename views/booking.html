@@ -1,0 +1,162 @@
+<section class="booking-layout">
+    <div class="form-card glassy-card-light">
+        <h2 class="form-title">Secure your ride</h2>
+        <p class="form-subtitle">
+            Share a few details and we’ll confirm your booking instantly. No charges until your driver is dispatched.
+        </p>
+
+        <form name="bookingForm" novalidate ng-submit="booking.submitBooking(bookingForm)">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label class="form-label">Full name</label>
+                    <input type="text"
+                           class="form-input"
+                           name="name"
+                           ng-model="booking.booking.name"
+                           required
+                           ng-minlength="2">
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.name.$invalid">
+                        Please enter your full name.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Email</label>
+                    <input type="email"
+                           class="form-input"
+                           name="email"
+                           ng-model="booking.booking.email"
+                           required>
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.email.$invalid">
+                        A valid email ensures we can send your confirmation.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Phone</label>
+                    <input type="tel"
+                           class="form-input"
+                           name="phone"
+                           ng-model="booking.booking.phone"
+                           required
+                           ng-minlength="7">
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.phone.$invalid">
+                        Please provide a contact number.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Preferred car</label>
+                    <select class="form-select"
+                            name="carId"
+                            ng-model="booking.booking.carId"
+                            ng-options="c.id as c.name for c in booking.cars"
+                            required>
+                        <option value="">Select a car</option>
+                    </select>
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.carId.$invalid">
+                        Select the car you’d like to reserve.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Pick‑up date</label>
+                    <input type="date"
+                           class="form-input"
+                           name="pickupDate"
+                           ng-model="booking.booking.pickupDate"
+                           required>
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.pickupDate.$invalid">
+                        Choose when you’d like to start your rental.
+                    </span>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Drop‑off date</label>
+                    <input type="date"
+                           class="form-input"
+                           name="dropoffDate"
+                           ng-model="booking.booking.dropoffDate"
+                           required>
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.dropoffDate.$invalid">
+                        Choose when your rental will end.
+                    </span>
+                </div>
+
+                <div class="form-field form-row-full">
+                    <label class="form-label">Pick‑up location</label>
+                    <input type="text"
+                           class="form-input"
+                           name="pickupLocation"
+                           ng-model="booking.booking.pickupLocation"
+                           required>
+                    <span class="form-error" ng-if="booking.submitted && bookingForm.pickupLocation.$invalid">
+                        Let us know where to meet you.
+                    </span>
+                </div>
+
+                <div class="form-field form-row-full">
+                    <label class="form-label">Notes (optional)</label>
+                    <textarea class="form-textarea"
+                              name="notes"
+                              ng-model="booking.booking.notes"
+                              placeholder="Flight details, child seats, music preferences…"></textarea>
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <div class="form-helper">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Encrypted &amp; secure – we never share your details.</span>
+                </div>
+                <button type="submit" class="btn btn-primary" ng-disabled="booking.submitting">
+                    <span ng-if="!booking.submitting">Confirm booking</span>
+                    <span ng-if="booking.submitting">
+                        <i class="fa-solid fa-spinner fa-spin" style="margin-right:.4rem;"></i>
+                        Processing…
+                    </span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <aside class="booking-summary-card glassy-card-light">
+        <h3 class="summary-title">Your reservation</h3>
+
+        <div ng-if="booking.confirmation" class="mt-2">
+            <p class="badge-soft mb-2">
+                <i class="fa-solid fa-check"></i>
+                Booking confirmed
+            </p>
+            <dl class="summary-list">
+                <dt>Guest</dt>
+                <dd>{{ booking.confirmation.customer }} ({{ booking.confirmation.email }})</dd>
+
+                <dt>Car</dt>
+                <dd>{{ booking.confirmation.car.name }} · {{ booking.confirmation.car.type }}</dd>
+
+                <dt>Dates</dt>
+                <dd>{{ booking.confirmation.pickupDate | date:'mediumDate' }} → {{ booking.confirmation.dropoffDate | date:'mediumDate' }}</dd>
+
+                <dt>Pick‑up</dt>
+                <dd>{{ booking.confirmation.pickupLocation }}</dd>
+            </dl>
+            <button class="btn btn-outline btn-sm mt-3" ng-click="booking.backToCars()">
+                <i class="fa-solid fa-car-side" style="margin-right:.35rem;"></i>
+                Explore other cars
+            </button>
+        </div>
+
+        <div ng-if="!booking.confirmation" class="mt-2">
+            <p class="text-muted" style="font-size: 0.85rem;">
+                Complete the form to see a tailored summary of your reservation here, including estimated pricing and service details.
+            </p>
+            <ul class="mt-3" style="font-size:0.8rem; color:#9ca3af; padding-left:1.2rem; list-style:disc;">
+                <li>No deposit on most vehicles.</li>
+                <li>Complimentary water &amp; Wi‑Fi in every car.</li>
+                <li>Dedicated support before, during and after your trip.</li>
+            </ul>
+        </div>
+    </aside>
+</section>
+

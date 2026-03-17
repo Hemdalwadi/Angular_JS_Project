@@ -1,0 +1,32 @@
+<section>
+    <header class="cars-header">
+        <div>
+            <h2 class="cars-title">Our collection</h2>
+            <p class="text-muted" style="font-size: 0.85rem;">
+                Handpicked sedans, SUVs and sports cars for business trips, weekend escapes and once‑in‑a‑lifetime moments.
+            </p>
+        </div>
+        <div class="filter-bar">
+            <select class="filter-select" ng-model="cars.selectedType" ng-options="t for t in cars.types"></select>
+            <input type="text"
+                   class="search-input"
+                   placeholder="Search by model or type…"
+                   ng-model="cars.searchText">
+        </div>
+    </header>
+
+    <section class="cars-grid">
+        <car-card ng-repeat="car in cars.filteredCars()"
+                  car="car"
+                  is-favorite="cars.isFavorite(id)"
+                  on-toggle-favorite="cars.toggleFavorite(id)"
+                  on-select="cars.selectCar(car)">
+        </car-card>
+    </section>
+
+    <div class="empty-state" ng-if="!cars.filteredCars().length">
+        <i class="fa-regular fa-face-frown" style="margin-bottom: .4rem;"></i>
+        <div>No cars match your filters just yet. Try adjusting the search or category.</div>
+    </div>
+</section>
+

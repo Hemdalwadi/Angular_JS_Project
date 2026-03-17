@@ -1,0 +1,4 @@
+This placeholder text file is here just to ensure the images folder exists.
+Replace the placeholder images referenced in the app (e.g., mercedes-sclass.jpg, range-rover.jpg, etc.)
+with your own car and logo images inside this folder.
+
